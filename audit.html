@@ -1,0 +1,64 @@
+<title>Commander — Audit objednávky</title>
+<link rel="stylesheet" href="styles.css" />
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="sidebar__brand">
+      <a href="index.html" class="brand-logo">Co<span class="brand-logo__accent">mm</span>ander</a>
+      <div class="sidebar__subtitle">Schvaľovanie objednávky</div>
+    </div>
+    <nav class="sidebar__nav">
+      <a href="queue.html" class="sidebar__link is-active"><span class="icon">▤</span> Čaká na schválenie</a>
+      <a href="#" class="sidebar__link is-disabled" title="Dostupné v ďalšej fáze"><span class="icon">⚙</span> Nastavenia</a>
+    </nav>
+    <div class="sidebar__footer">
+      <div class="sidebar__user">
+        <div class="avatar">DH</div>
+        <div>
+          <div class="sidebar__user-name">Denisa Horváthová</div>
+          <div class="sidebar__user-role">BackOffice</div>
+        </div>
+      </div>
+      <button class="btn btn--ghost btn--small" id="resetDemoBtn">Obnoviť demo dáta</button>
+    </div>
+  </aside>
+
+  <div class="app-main">
+    <header class="topbar">
+      <div>
+        <a href="queue.html" class="back-link">← Späť na zoznam objednávok</a>
+        <h1 id="caseTitle">Audit objednávky</h1>
+        <p class="topbar__subtitle" id="caseSubtitle">Načítavam prípad…</p>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="card" id="decisionSummary"></section>
+
+      <details class="card">
+        <summary>Údaje o objednávke a vozidlách</summary>
+        <div class="details-body">
+          <h3>Zákazník a objednávka</h3>
+          <dl class="field-list" id="auditOrderFields"></dl>
+          <h3>Vozidlá — Objednávka vs. Technický preukaz (TP)</h3>
+          <div id="auditVehicles"></div>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary>Automatizované kontroly</summary>
+        <div class="details-body">
+          <ul class="checks-list" id="auditChecks"></ul>
+        </div>
+      </details>
+
+      <section class="card timeline-panel">
+        <h2>História spracovania</h2>
+        <ol class="timeline" id="timelineList"></ol>
+      </section>
+    </main>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+<script src="app.js"></script>

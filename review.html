@@ -1,0 +1,62 @@
+<title>Commander — Kontrola objednávky</title>
+<link rel="stylesheet" href="styles.css" />
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="sidebar__brand">
+      <a href="index.html" class="brand-logo">Co<span class="brand-logo__accent">mm</span>ander</a>
+      <div class="sidebar__subtitle">Schvaľovanie objednávky</div>
+    </div>
+    <nav class="sidebar__nav">
+      <a href="queue.html" class="sidebar__link is-active"><span class="icon">▤</span> Čaká na schválenie</a>
+      <a href="#" class="sidebar__link is-disabled" title="Dostupné v ďalšej fáze"><span class="icon">⚙</span> Nastavenia</a>
+    </nav>
+    <div class="sidebar__footer">
+      <div class="sidebar__user">
+        <div class="avatar">DH</div>
+        <div>
+          <div class="sidebar__user-name">Denisa Horváthová</div>
+          <div class="sidebar__user-role">BackOffice</div>
+        </div>
+      </div>
+      <button class="btn btn--ghost btn--small" id="resetDemoBtn">Obnoviť demo dáta</button>
+    </div>
+  </aside>
+
+  <div class="app-main">
+    <header class="topbar">
+      <div>
+        <a href="queue.html" class="back-link">← Späť na zoznam objednávok</a>
+        <h1 id="caseTitle">Kontrola objednávky</h1>
+        <p class="topbar__subtitle" id="caseSubtitle">Načítavam prípad…</p>
+      </div>
+    </header>
+
+    <main class="content content--review">
+      <section class="panel-grid">
+        <div class="card">
+          <h2>Údaje z objednávky</h2>
+          <dl class="field-list" id="orderDataFields"></dl>
+          <div id="orderItemsTable"></div>
+          <div id="subscriptionsTable"></div>
+        </div>
+        <div class="card">
+          <h2>Vozidlá — Objednávka vs. Technický preukaz (TP)</h2>
+          <div id="vehiclesContainer"></div>
+        </div>
+      </section>
+
+      <section class="card checks-panel">
+        <h2>Automatizované kontroly</h2>
+        <ul class="checks-list" id="checksList"></ul>
+      </section>
+
+      <section class="card" id="recommendationBanner"></section>
+
+      <section class="card decision-panel" id="decisionPanel"></section>
+    </main>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+<script src="app.js"></script>

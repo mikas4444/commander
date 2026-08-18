@@ -1,0 +1,68 @@
+<title>Commander — Čaká na schválenie</title>
+<link rel="stylesheet" href="styles.css" />
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="sidebar__brand">
+      <a href="index.html" class="brand-logo">Co<span class="brand-logo__accent">mm</span>ander</a>
+      <div class="sidebar__subtitle">Schvaľovanie objednávky</div>
+    </div>
+    <nav class="sidebar__nav">
+      <a href="queue.html" class="sidebar__link is-active"><span class="icon">▤</span> Čaká na schválenie</a>
+      <a href="#" class="sidebar__link is-disabled" title="Dostupné v ďalšej fáze"><span class="icon">⚙</span> Nastavenia</a>
+    </nav>
+    <div class="sidebar__footer">
+      <div class="sidebar__user">
+        <div class="avatar">DH</div>
+        <div>
+          <div class="sidebar__user-name">Denisa Horváthová</div>
+          <div class="sidebar__user-role">BackOffice</div>
+        </div>
+      </div>
+      <button class="btn btn--ghost btn--small" id="resetDemoBtn">Obnoviť demo dáta</button>
+    </div>
+  </aside>
+
+  <div class="app-main">
+    <header class="topbar">
+      <div>
+        <h1>Čaká na schválenie</h1>
+        <p class="topbar__subtitle">Objednávky čakajúce na extrakciu údajov, kontrolu alebo už vybavené.</p>
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="toolbar">
+        <div class="tabs" id="statusTabs">
+          <button class="tab is-active" data-filter="all">Všetky</button>
+          <button class="tab" data-filter="pending_extraction">Prebieha extrakcia</button>
+          <button class="tab" data-filter="awaiting_approval">Čaká na schválenie</button>
+          <button class="tab" data-filter="approved">Schválené</button>
+          <button class="tab" data-filter="rejected">Zamietnuté</button>
+        </div>
+        <input type="search" id="searchInput" class="search-input" placeholder="Hľadať podľa zákazníka, IČO alebo čísla objednávky…" />
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Číslo objednávky</th>
+              <th>Zákazník</th>
+              <th>IČO / RČ</th>
+              <th>Prijaté</th>
+              <th>Vozidlá</th>
+              <th>Odporúčanie AI</th>
+              <th>Stav</th>
+            </tr>
+          </thead>
+          <tbody id="casesTableBody"></tbody>
+        </table>
+        <p class="empty-state" id="emptyState" hidden>Žiadne objednávky nezodpovedajú aktuálnemu filtru.</p>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+<script src="app.js"></script>
